@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>24th RRC Saputara | Anand Branch (WIRC) - Registration</title>
+    <!-- Font Awesome, Google Fonts, jsPDF + html2canvas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f9;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+        /* Header with logo */
+        .hero {
+            background: linear-gradient(135deg, #0b3b3f 0%, #1b5e5c 100%);
+            color: white;
+            padding: 1.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+        .logo-area img {
+            height: 55px;
+            width: auto;
+            border-radius: 12px;
+            background: white;
+            padding: 5px;
+        }
+        .title-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        .title-text .act-text {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .event-date {
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .content-padding { padding: 2rem 2rem 1.5rem; }
+        .card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border: 1px solid #e9edf2;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #eef2f6;
+            background: #fafcff;
+            border-radius: 1.5rem 1.5rem 0 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e4668;
+        }
+        .card-body { padding: 1.5rem; }
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .input-field label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .input-field input, .input-field select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #cad2db;
+            border-radius: 1rem;
+            font-size: 0.95rem;
+        }
+        .calc-group {
+            background: #fef9e6;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .total-breakdown {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 1px solid #dce5ec;
+            margin: 1rem 0;
+        }
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .total-line.grand {
+            border-top: 2px solid #1e6f5c;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 0.3rem;
+        }
+        .room-seg-box {
+            background: #eef3fa;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .room-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+        .room-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid #cbdde9;
+            flex: 1;
+        }
+        .btn-primary {
+            background: #1e6f5c;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 0.9rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-secondary {
+            background: #2c5282;
+            border: none;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .flex-btns { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+        .warning {
+            background: #fff3e0;
+            border-left: 5px solid #e67e22;
+            padding: 0.7rem 1rem;
+            border-radius: 0.8rem;
+            font-size: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        .bank-details {
+            background: #f0f6fa;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        footer { background: #f1f5f9; text-align: center; padding: 1rem; font-size: 0.75rem; }
+        @media (max-width: 680px) { .content-padding { padding: 1rem; } .hero { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header with Logo & Anand Branch Heading (Act of Parliament) -->
+    <div class="hero">
+        <div class="logo-area">
+            <img src="ICAI-Logo.jpg" alt="ICAI Logo" onerror="this.src='https://via.placeholder.com/60?text=ICAI'">
+            <div class="title-text">
+                <h1>Anand Branch (WIRC) of ICAI</h1>
+                <div class="act-text">set up by an act of parliament</div>
+            </div>
+        </div>
+        <div class="event-date">
+            <i class="fas fa-calendar-alt"></i> 7th-9th August 2026 | Saputara
+        </div>
+    </div>
+
+    <div class="content-padding">
+        <!-- event info card (short) -->
+        <div class="card">
+            <div class="card-header"><i class="fas fa-info-circle"></i> 24th RRC – Saputara, Gujarat</div>
+            <div class="card-body">
+                <p><strong>📅 2 Nights | 3 Days | 4 CPE Hours</strong> — Venue: Savshanti Lake Resort, Saputara. Meals included. <br> 
+                Registration closes <strong>20th June 2026</strong>. Limited seats on first-come-first-serve.</p>
+                <div class="warning" style="margin-top: 0.5rem;"><i class="fas fa-bed"></i> Extra bed mandatory for child above 6 years. Cancellation: 100% charges from booking time.</div>
+            </div>
+        </div>
+
+        <!-- MAIN REGISTRATION FORM (dynamic fees, room segregation, payment details, google sheet + pdf) -->
+        <div class="card" id="registrationCore">
+            <div class="card-header"><i class="fas fa-file-signature"></i> Registration & Payment Details</div>
+            <div class="card-body">
+                <form id="mainForm">
+                    <!-- Personal Info (with Membership Number) -->
+                    <div class="input-group">
+                        <div class="input-field"><label>Full Name *</label><input type="text" id="fullName" placeholder="CA. Member Name" required></div>
+                        <div class="input-field"><label>CA Membership No. *</label><input type="text" id="membershipNo" placeholder="e.g. 123456" required></div>
+                        <div class="input-field"><label>Email *</label><input type="email" id="emailId" placeholder="member@icai.in" required></div>
+                        <div class="input-field"><label>Mobile *</label><input type="tel" id="mobileNo" placeholder="9876543210" required></div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-field"><label>City *</label><input type="text" id="city" placeholder="Your City" required></div>
+                        <div class="input-field"><label>GSTIN (if any)</label><input type="text" id="gstin" placeholder="22AAAAA0000A1Z"></div>
+                    </div>
+                    <div class="input-field"><label>Food Preference *</label>
+                        <select id="foodPref" required>
+                            <option value="Regular">Regular</option>
+                            <option value="Jain">Jain</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Pax selection -->
+                    <div class="calc-group">
+                        <div style="font-weight:700; margin-bottom:0.6rem;"><i class="fas fa-users"></i> Participant composition (2 days stay)</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                            <div class="input-field"><label>👤 Adults (≥12 yrs) ₹6000 + GST</label><input type="number" id="adultCount" min="0" value="2" step="1"></div>
+                            <div class="input-field"><label>🧒 Child below 6 yrs (FREE)</label><input type="number" id="childBelow6" min="0" value="0" step="1"></div>
+                            <div class="input-field"><label>🛏️ Child (6-12 yrs with bed) ₹4600 + GST</label><input type="number" id="child6to12" min="0" value="0" step="1"></div>
+                        </div>
+                        <!-- CABF Donation Field -->
+                        <div class="input-field" style="margin-top: 0.6rem;"><label>❤️ CABF Donation (₹) - Chartered Accountants Benevolent Fund</label><input type="number" id="cabfDonation" min="0" value="0" step="100"></div>
+                        <!-- Financial & room segregation -->
+                        <div class="total-breakdown" id="financialDisplay">
+                            <div class="total-line"><span>Base Amount (excl. GST)</span><span id="baseAmount">₹ 0.00</span></div>
+                            <div class="total-line"><span>GST @5%</span><span id="gstAmount">₹ 0.00</span></div>
+                            <div class="total-line"><span>CABF Donation</span><span id="cabfAmountDisplay">₹ 0.00</span></div>
+                            <div class="total-line grand"><span>💰 TOTAL PAYABLE (incl. GST + CABF)</span><span id="totalPayable">₹ 0.00</span></div>
+                        </div>
+                        <div class="room-seg-box" id="roomSegBox">
+                            <strong><i class="fas fa-door-open"></i> Auto Room Segregation</strong>
+                            <div id="roomDetailsDisplay">-- Calculating rooms --</div>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT DETAILS SECTION -->
+                    <div style="background:#f9fafb; padding: 1rem; border-radius: 1.2rem; margin: 1rem 0;">
+                        <div class="input-group" style="margin-bottom:0.5rem;">
+                            <div class="input-field"><label>💰 Payment Reference Number *</label><input type="text" id="paymentRef" placeholder="UPI Ref / Transaction ID" required></div>
+                            <div class="input-field"><label>📎 Upload Payment Screenshot (JPG/PNG)</label><input type="file" id="screenshotFile" accept="image/jpeg,image/png"></div>
+                        </div>
+                        <div class="warning" style="margin-top:0;"><i class="fas fa-university"></i> Bank: Bank Of Baroda, A/c: 02940200000252, IFSC: BARB0ANANDX | UPI: anandbrancho088@barodampay</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex-btns">
+                        <button type="button" id="submitToSheetBtn" class="btn-primary"><i class="fas fa-cloud-upload-alt"></i> Submit & Upload to Google Sheet</button>
+                        <button type="button" id="downloadPdfBtn" class="btn-secondary"><i class="fas fa-file-pdf"></i> Preview PDF (New Window)</button>
+                    </div>
+                    <p style="font-size:0.7rem; margin-top: 0.8rem; text-align:center;">✅ All details will be saved to Google Sheet. After successful submission, PDF will open in a separate window for preview & download.</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Payment & coordinator info -->
+        <div class="card">
+            <div class="card-header"><i class="fas fa-address-card"></i> Coordinators & Support</div>
+            <div class="card-body">
+                <div class="coordinator-list" style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                    <span>📞 CA Harshit Desai +91 9898948865</span> <span>📞 CA Jagrut Shah +91 9879733843</span>
+                    <span>📞 CA Parth Patel +91 9033377623</span> <span>📞 CA Jay Shah +91 9428563331</span>
+                </div>
+                <div class="bank-details" style="margin-top:1rem;">
+                    <strong>📌 Payment Modes:</strong> NetBanking / UPI / Cheque (in favour of "ANAND BRANCH OF WIRC OF ICAI").<br>
+                    <strong>IFSC:</strong> BARB0ANANDX | Branch: Anand Main Branch
+                </div>
+            </div>
+        </div>
+        <footer>© 2026 Anand Branch of WIRC of ICAI | 24th RRC Saputara | Your data will be stored for event coordination.</footer>
+    </div>
+</div>
+
+<script>
+    // ======================= CONFIGURATION =======================
+    // Your deployed Google Apps Script Web App URL (UPDATED)
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwkTSXVGWNteqFKxsSYsgy3D48cMbtVVlT_fEiILrmmQQvBxU3BlbV_0aXX5D8h44o/exec";
+    let isUsingMock = false;  // Live mode - data will be sent to sheet
+    
+    // ======================= RATES & CALCULATION =======================
+    const ADULT_RATE = 6000;
+    const CHILD_RATE = 4600;   // 6-12yrs with bed
+    const GST = 0.05;
+    const adultInput = document.getElementById('adultCount');
+    const childBelow6Input = document.getElementById('childBelow6');
+    const child6to12Input = document.getElementById('child6to12');
+    const cabfDonationInput = document.getElementById('cabfDonation');
+    const baseSpan = document.getElementById('baseAmount');
+    const gstSpan = document.getElementById('gstAmount');
+    const cabfAmountDisplay = document.getElementById('cabfAmountDisplay');
+    const totalSpan = document.getElementById('totalPayable');
+    const roomDetailsDiv = document.getElementById('roomDetailsDisplay');
+
+    function updateFinancials() {
+        let adults = parseInt(adultInput.value) || 0;
+        let children612 = parseInt(child6to12Input.value) || 0;
+        adults = Math.max(0, adults);
+        children612 = Math.max(0, children612);
+        adultInput.value = adults;
+        child6to12Input.value = children612;
+        let cabf = parseInt(cabfDonationInput.value) || 0;
+        cabf = Math.max(0, cabf);
+        cabfDonationInput.value = cabf;
+        let base = (adults * ADULT_RATE) + (children612 * CHILD_RATE);
+        let gstAmt = base * GST;
+        let totalWithGst = base + gstAmt;
+        let finalTotal = totalWithGst + cabf;
+        baseSpan.innerText = '₹ ' + base.toFixed(2);
+        gstSpan.innerText = '₹ ' + gstAmt.toFixed(2);
+        cabfAmountDisplay.innerText = '₹ ' + cabf.toFixed(2);
+        totalSpan.innerText = '₹ ' + finalTotal.toFixed(2);
+        return { base, gstAmt, total: finalTotal, adults, children612, cabf };
+    }
+
+    // room segregation logic (adults & children 6-12)
+    function computeRoomSegregation(adults, children612) {
+        if (adults === 0 && children612 === 0) return { roomsRequired: 0, allocations: [] };
+        let remainingAdults = adults, remainingChildren = children612;
+        let allocations = [];
+        while (remainingAdults > 0 || remainingChildren > 0) {
+            let roomAdults = Math.min(2, remainingAdults);
+            let roomChildren = Math.min(2, remainingChildren);
+            if (roomAdults === 0 && roomChildren > 0) roomChildren = Math.min(2, remainingChildren);
+            remainingAdults -= roomAdults;
+            remainingChildren -= roomChildren;
+            allocations.push({ adults: roomAdults, children: roomChildren });
+        }
+        // apply rule: if adults > 3 -> ensure rooms >= ceil(adults/3)
+        let minRoomsAdultRule = (adults > 3) ? Math.ceil(adults / 3) : allocations.length;
+        let extraMixed = 0;
+        if (adults > 2 && children612 > 2) extraMixed = Math.ceil((adults + children612) / 4) - allocations.length;
+        let finalRoomCount = Math.max(allocations.length, minRoomsAdultRule, allocations.length + extraMixed);
+        if (finalRoomCount > allocations.length) {
+            let totalA = adults, totalC = children612;
+            let newAlloc = [];
+            for (let i = 0; i < finalRoomCount; i++) {
+                let a = Math.min(2, totalA);
+                let c = Math.min(2, totalC);
+                totalA -= a; totalC -= c;
+                newAlloc.push({ adults: a, children: c });
+            }
+            allocations = newAlloc;
+        }
+        return { roomsRequired: allocations.length, allocations };
+    }
+
+    function updateRoomSegregation() {
+        let adults = parseInt(adultInput.value) || 0;
+        let children612 = parseInt(child6to12Input.value) || 0;
+        const { roomsRequired, allocations } = computeRoomSegregation(adults, children612);
+        if (roomsRequired === 0) {
+            roomDetailsDiv.innerHTML = `<div>No guests selected.</div>`;
+            return;
+        }
+        let html = `<div><strong>Total Rooms: ${roomsRequired}</strong> (auto-segregated)</div><div class="room-grid">`;
+        allocations.forEach((room, idx) => {
+            html += `<div class="room-card"><strong>Room ${idx+1}</strong><br>👤 Adults: ${room.adults}<br>🧸 Children (6-12): ${room.children}</div>`;
+        });
+        html += `</div><div style="font-size:0.7rem; margin-top:6px;">✔️ Rule: >3 adults → extra room | >2 adults & >2 children → extra room.</div>`;
+        roomDetailsDiv.innerHTML = html;
+        return allocations;
+    }
+
+    function refreshAll() { updateFinancials(); updateRoomSegregation(); }
+    adultInput.addEventListener('input', refreshAll);
+    childBelow6Input.addEventListener('input', refreshAll);
+    child6to12Input.addEventListener('input', refreshAll);
+    cabfDonationInput.addEventListener('input', refreshAll);
+    refreshAll();
+
+    // ======================= GOOGLE SHEET INTEGRATION =======================
+    async function uploadToGoogleSheet(formDataPayload) {
+        if (isUsingMock) {
+            console.warn("Mock mode: Would send to sheet");
+            alert("⚠️ Using mock mode. Set isUsingMock = false after deploying Apps Script.");
+            return { success: false, mock: true };
+        }
+        try {
+            const response = await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                method: 'POST',
+                mode: 'no-cors',  // required for Apps Script Web App with "Anyone" access
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formDataPayload)
+            });
+            console.log("Data sent to Google Sheet (no-cors, response opaque but data received)");
+            return { success: true };
+        } catch (err) {
+            console.error("Sheet upload error", err);
+            alert("Error uploading to Google Sheet. Check console and your Apps Script deployment.");
+            return { success: false };
+        }
+    }
+
+    // Helper: convert file to base64 string (only metadata, not full image for payload size)
+    function getFileBase64(file) {
+        return new Promise((resolve, reject) => {
+            if (!file) resolve("");
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1] || "");
+            reader.onerror = error => reject(error);
+        });
+    }
+
+    // Prepare all form data
+    async function collectFormData() {
+        const fullName = document.getElementById('fullName').value.trim();
+        const membershipNo = document.getElementById('membershipNo').value.trim();
+        const email = document.getElementById('emailId').value.trim();
+        const mobile = document.getElementById('mobileNo').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const gstin = document.getElementById('gstin').value.trim();
+        const foodPref = document.getElementById('foodPref').value;
+        const paymentRef = document.getElementById('paymentRef').value.trim();
+        if (!fullName || !membershipNo || !email || !mobile || !city || !paymentRef) {
+            alert("Please fill all required fields: Name, Membership No., Email, Mobile, City, Payment Reference Number.");
+            return null;
+        }
+        const adults = parseInt(adultInput.value) || 0;
+        const childBelow = parseInt(childBelow6Input.value) || 0;
+        const child612 = parseInt(child6to12Input.value) || 0;
+        const cabf = parseInt(cabfDonationInput.value) || 0;
+        const { base, gstAmt, total } = updateFinancials();
+        const roomAlloc = computeRoomSegregation(adults, child612);
+        let screenshotBase64 = "";
+        const fileInput = document.getElementById('screenshotFile');
+        if (fileInput.files.length > 0) {
+            screenshotBase64 = await getFileBase64(fileInput.files[0]);
+        }
+        const timestamp = new Date().toISOString();
+        return {
+            timestamp, fullName, membershipNo, email, mobile, city, gstin, foodPref, paymentRef, 
+            adults, childBelow, child612, cabf,
+            baseAmount: base, gst: gstAmt, totalPayable: total,
+            roomsRequired: roomAlloc.roomsRequired,
+            roomDetails: JSON.stringify(roomAlloc.allocations),
+            screenshotBase64: screenshotBase64.substring(0, 500),  // store truncated preview
+            screenshotName: fileInput.files[0] ? fileInput.files[0].name : ""
+        };
+    }
+
+    // ======================= PDF GENERATION (NEW WINDOW) =======================
+    async function openPdfInNewWindow(data) {
+        if (!data) {
+            alert("No registration data found. Please fill all details first.");
+            return;
+        }
+        // Create a temporary div with styled acknowledgement content
+        const ackDiv = document.createElement('div');
+        ackDiv.style.width = '700px';
+        ackDiv.style.padding = '20px';
+        ackDiv.style.fontFamily = 'Inter, sans-serif';
+        ackDiv.style.backgroundColor = 'white';
+        ackDiv.style.borderRadius = '16px';
+        ackDiv.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+        ackDiv.innerHTML = `
+            <div style="text-align:center; border-bottom: 2px solid #1e6f5c; padding-bottom: 12px; margin-bottom: 16px;">
+                <img src="ICAI-Logo.jpg" style="height:50px;" onerror="this.style.display='none'">
+                <h2 style="color:#1e4668;">Anand Branch (WIRC) of ICAI</h2>
+                <div style="font-size: 12px; color: #4b6a8b;">set up by an act of parliament</div>
+                <h3 style="margin-top: 8px;">24th RRC – Saputara, Gujarat | 7th-9th August 2026</h3>
+                <p><strong>Registration Acknowledgement</strong></p>
+            </div>
+            <div style="margin:12px 0;"><strong>Dear ${data.fullName} (Membership No: ${data.membershipNo}),</strong><br>Thank you for registering for the 24th RRC Saputara. Your booking is confirmed provisionally subject to payment verification.</div>
+            <table style="width:100%; border-collapse: collapse; margin:12px 0;">
+                <tr><td style="padding:6px 0;"><strong>Email:</strong>${data.email}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Mobile:</strong>${data.mobile}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>City:</strong>${data.city}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>GSTIN:</strong>${data.gstin || 'N/A'}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Food Preference:</strong>${data.foodPref}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Payment Ref:</strong>${data.paymentRef}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Adults:</strong>${data.adults}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Children (<6yrs):</strong>${data.childBelow} (Free)</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Children (6-12yrs with bed):</strong>${data.child612}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Rooms Allotted:</strong>${data.roomsRequired}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>CABF Donation:</strong>₹ ${data.cabf.toFixed(2)}</td></tr>
+                <tr><td style="padding:6px 0;"><strong>Total Payable (incl. GST + CABF):</strong><strong>₹ ${data.totalPayable.toFixed(2)}</strong></td></tr>
+            </table>
+            <div style="background:#f3f6fc; padding: 12px; border-radius: 12px; margin: 10px 0;">
+                <strong>📌 Important:</strong> Cancellation Policy: 100% charges apply. Booking confirmed after full payment. <br>
+                For any queries contact coordinators (CA Harshit Desai +91 9898948865).
+            </div>
+            <div style="font-size:10px; text-align:center; margin-top:16px;">Generated on ${new Date().toLocaleString()} | Anand Branch of WIRC of ICAI</div>
+        `;
+        document.body.appendChild(ackDiv);
+        try {
+            const canvas = await html2canvas(ackDiv, { scale: 2, backgroundColor: '#ffffff' });
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgWidth = 190;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+            // Convert PDF to blob and open in NEW WINDOW
+            const pdfBlob = pdf.output('blob');
+            const pdfUrl = URL.createObjectURL(pdfBlob);
+            const newWindow = window.open(pdfUrl, '_blank');
+            if (!newWindow) {
+                // fallback if popup blocked
+                const link = document.createElement('a');
+                link.href = pdfUrl;
+                link.download = `Registration_Ack_${data.fullName.replace(/\s/g,'_')}.pdf`;
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                alert("Popup blocker prevented new window. PDF download started. Check your downloads folder.");
+            }
+            setTimeout(() => { URL.revokeObjectURL(pdfUrl); }, 5000);
+        } catch (err) {
+            console.error(err);
+            alert("Error generating PDF preview.");
+        } finally {
+            document.body.removeChild(ackDiv);
+        }
+    }
+
+    // ======================= EVENT HANDLERS =======================
+    document.getElementById('submitToSheetBtn').addEventListener('click', async function() {
+        const data = await collectFormData();
+        if (!data) return;
+        
+        // Prepare payload for Google Sheet (all fields)
+        const payload = {
+            timestamp: data.timestamp,
+            fullName: data.fullName,
+            membershipNo: data.membershipNo,
+            email: data.email,
+            mobile: data.mobile,
+            city: data.city,
+            gstin: data.gstin,
+            foodPref: data.foodPref,
+            paymentRef: data.paymentRef,
+            adults: data.adults,
+            childBelow6: data.childBelow,
+            child6to12: data.child612,
+            cabfDonation: data.cabf,
+            baseAmount: data.baseAmount,
+            gst: data.gst,
+            total: data.totalPayable,
+            roomsRequired: data.roomsRequired,
+            roomAllocation: data.roomDetails,
+            screenshotName: data.screenshotName
+        };
+        
+        const result = await uploadToGoogleSheet(payload);
+        if (!result.mock) {
+            alert("✅ Registration data uploaded to Google Sheet successfully!");
+        } else {
+            alert("⚠️ Mock mode active. Data not sent to sheet. Set isUsingMock = false and deploy Apps Script.");
+        }
+        // Open PDF in new window for preview & download
+        await openPdfInNewWindow(data);
+    });
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+        const data = await collectFormData();
+        if (data) await openPdfInNewWindow(data);
+    });
+</script>
+</body>
+</html>
